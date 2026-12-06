@@ -628,7 +628,7 @@ textarea {
   border-radius: 100px;
   font-size: 0.85rem;
   font-weight: 500;
-  margin-bottom: 24px;
+  margin: 0 auto 24px;
 }
 
 .badge-dot {
@@ -651,6 +651,10 @@ textarea {
   }
 }
 
+.hero-content {
+  text-align: center;
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -663,7 +667,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 1.1rem;
   line-height: 1.7;
-  margin-bottom: 36px;
+  margin: 0 auto 36px;
   max-width: 500px;
 }
 
@@ -675,12 +679,14 @@ textarea {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  justify-content: center;
   margin-bottom: 48px;
 }
 
 .hero-stats {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 24px;
 }
 
@@ -826,6 +832,19 @@ textarea {
   }
 }
 
+/* Versi bounce untuk layar kecil: elemen ikut alur konten (tanpa translateX) */
+@keyframes scrollBounceFlow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
 /* =============================================
    BRAND BAR
    ============================================= */
@@ -885,6 +904,7 @@ textarea {
   position: relative;
   transition: var(--transition);
   overflow: hidden;
+  text-align: center;
 }
 
 .service-photo {
@@ -955,7 +975,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
   color: var(--clr);
   transition: var(--transition);
 }
@@ -982,7 +1002,8 @@ textarea {
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
-  margin-bottom: 20px;
+  max-width: 38ch;
+  margin: 0 auto 20px;
 }
 
 .service-list {
@@ -990,6 +1011,9 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  width: fit-content;
+  margin: 0 auto;
+  text-align: left;
 }
 
 .service-list li {
@@ -1178,6 +1202,10 @@ textarea {
   margin-bottom: 12px;
 }
 
+.pricing-header {
+  text-align: center;
+}
+
 .price-from {
   display: block;
   font-size: 0.8rem;
@@ -1201,6 +1229,9 @@ textarea {
   flex-direction: column;
   gap: 10px;
   flex: 1;
+  width: fit-content;
+  margin: 0 auto;
+  text-align: left;
 }
 
 .price-list li {
@@ -1209,6 +1240,11 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.pricing-card>a.btn {
+  justify-content: center;
+  min-width: 180px;
 }
 
 .pricing-note {
@@ -1531,12 +1567,18 @@ textarea {
 /* --- Facebook update cards --- */
 .update-card {
   animation: none;
+  text-align: center;
 }
 
 .update-card>p {
   font-style: normal;
   font-size: 0.86rem;
   line-height: 1.65;
+  text-align: left;
+}
+
+.update-card .testi-author {
+  justify-content: center;
 }
 
 .update-card::before {
@@ -1768,6 +1810,7 @@ textarea {
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 24px;
+  text-align: center;
 }
 
 .form-group {
@@ -2016,9 +2059,25 @@ textarea {
 }
 
 @media (max-width: 1024px) {
+  /* Hero satu kolom: petunjuk "Scroll ke bawah" diletakkan di alur konten
+     supaya tidak menumpuk dengan teks statistik (Gratis / Cek & Konsultasi) */
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 32px;
+  }
+
+  .hero-scroll {
+    position: static;
+    transform: none;
+    margin: 24px auto 0;
+    animation: scrollBounceFlow 2s ease-in-out infinite;
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 48px;
+    padding-bottom: 32px;
   }
 
   .hero-visual {
@@ -2097,10 +2156,6 @@ textarea {
     gap: 4px;
   }
 
-  .hero-content {
-    text-align: center;
-  }
-
   .hero-badge {
     margin: 0 auto 24px;
   }
@@ -2132,6 +2187,19 @@ textarea {
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 32px;
+    text-align: center;
+  }
+
+  .footer-brand .logo {
+    justify-content: center;
+  }
+
+  .footer-brand p {
+    margin: 0 auto;
+  }
+
+  .footer-links ul {
+    align-items: center;
   }
 
   .form-row {
