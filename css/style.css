@@ -731,7 +731,7 @@ textarea {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: visible;
-  max-width: 420px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -768,14 +768,14 @@ textarea {
 }
 
 .card-1 {
-  bottom: -24px;
-  left: -24px;
+  bottom: -76px;
+  left: 0;
   animation-delay: 0s;
 }
 
 .card-2 {
-  top: -24px;
-  right: -24px;
+  top: -76px;
+  right: 0;
   animation-delay: 3s;
 }
 
@@ -932,6 +932,28 @@ textarea {
 
 .service-card:hover .service-photo img {
   transform: scale(1.06);
+}
+
+/* Banner lebar (rasio 777:296) di kotak 16:9: tampilkan utuh, sisa ruang
+   atas-bawah diisi salinan blur supaya tidak terpotong crop paksa */
+.service-photo--banner {
+  position: relative;
+  background: url("../assets/img/brand/cover-putra-kiray.webp") center / cover no-repeat;
+}
+
+.service-photo--banner::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  background: inherit;
+  background-size: cover;
+  filter: blur(14px) brightness(0.5);
+}
+
+.service-photo--banner img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
 }
 
 .service-card::before {
