@@ -11,6 +11,13 @@
   padding: 0;
 }
 
+/* Gambar mengikuti rasio aslinya: atribut width/height hanya jadi rasio,
+   bukan tinggi tetap (mencegah gambar gepeng saat lebarnya diatur CSS) */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 :root {
   /* PALET WARNA RESMI: Citron & Tyrian Purple */
   --citron: #CAD183;
@@ -730,6 +737,7 @@ textarea {
 
 .hero-img {
   width: 100%;
+  height: auto;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   display: block;
