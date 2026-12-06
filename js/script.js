@@ -1,5 +1,5 @@
 // =============================================
-// TechFixPro - Landing Page JavaScript
+// Putra Kiray Teknik - Landing Page JavaScript
 // =============================================
 
 /* ---- Navbar Scroll Effect (throttled) ---- */
@@ -18,17 +18,31 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+}
+
 hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  hamburger.classList.toggle('open');
+  setMenu(!navLinks.classList.contains('open'));
 });
 
 // Close menu when a link is clicked
 navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('open');
-  });
+  link.addEventListener('click', () => setMenu(false));
+});
+
+// Tutup menu dengan tombol Escape atau klik di luar area menu
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false);
+});
+
+document.addEventListener('click', (e) => {
+  if (!navLinks.classList.contains('open')) return;
+  if (navLinks.contains(e.target) || hamburger.contains(e.target)) return;
+  setMenu(false);
 });
 
 /* ---- Active nav helper ---- */
@@ -119,6 +133,9 @@ function handleSubmit(e) {
   const form = document.getElementById('contactForm');
   const success = document.getElementById('formSuccess');
   const btn = form.querySelector('button[type="submit"]');
+
+  // Sembunyikan status lama agar tidak membingungkan saat kirim ulang
+  success.style.display = 'none';
 
   const nama = (form.nama.value || '').trim();
   const telp = (form.telp.value || '').trim();

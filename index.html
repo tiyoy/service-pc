@@ -8,11 +8,17 @@
   <meta name="description"
     content="Putra Kiray Teknik Cibinong: semua rusak? kita benerin! Servis komputer & laptop, HP, printer, elektronik rumah tangga, instalasi jaringan kantor, serta pasang dan servis CCTV. Cek gratis, unit bisa dijemput untuk area Cibinong.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Putra Kiray Teknik">
+  <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Putra Kiray Teknik - Semua Rusak? Kita Benerin!">
   <meta property="og:description"
     content="Servis komputer, laptop, HP, printer, elektronik rumah tangga, jaringan kantor, dan CCTV. Cek gratis, unit bisa dijemput untuk area Cibinong.">
-  <meta property="og:image" content="assets/img/brand/cover-putra-kiray.webp">
-  <meta property="og:url" content="https://www.facebook.com/putrakirayteknik">
+  <!-- og:image & og:url wajib absolut agar terbaca saat tautan dibagikan -->
+  <meta property="og:image" content="https://tiyoy.github.io/service-pc/assets/img/brand/cover-putra-kiray.webp">
+  <meta property="og:url" content="https://tiyoy.github.io/service-pc/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050B2E">
+  <link rel="canonical" href="https://tiyoy.github.io/service-pc/">
   <link rel="icon" type="image/png" href="assets/img/brand/logo-putra-kiray.png">
 
   <!-- Google Fonts -->
@@ -25,6 +31,11 @@
 
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=5">
+
+  <!-- Tanpa JavaScript, animasi reveal tidak boleh menyembunyikan konten -->
+  <noscript>
+    <style>[data-animate]{opacity:1 !important;transform:none !important}</style>
+  </noscript>
 </head>
 
 <body>
@@ -44,7 +55,7 @@
   <!-- =============================================
        NAVBAR
        ============================================= -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama">
     <div class="container nav-inner">
       <a href="#beranda" class="logo">
         <img width="128" height="128" decoding="async" src="assets/img/brand/logo-putra-kiray.png" alt="Logo Putra Kiray Teknik" class="logo-icon-img">
@@ -64,7 +75,8 @@
       <a href="https://wa.me/6285692499959" target="_blank" rel="noopener noreferrer"
         class="btn btn-primary nav-cta">Konsultasi Gratis</a>
 
-      <button class="hamburger" id="hamburger" aria-label="Buka Menu">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi"
+        aria-expanded="false" aria-controls="navLinks">
         <span></span>
         <span></span>
         <span></span>
@@ -807,7 +819,7 @@
               Kirim via WhatsApp →
             </button>
 
-            <div id="formSuccess" class="form-success" style="display: none;">
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite" style="display: none;">
               ✓ Data diterima! Membuka chat WhatsApp...
             </div>
           </form>
@@ -823,7 +835,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="#beranda" class="logo">
-          <img width="128" height="128" decoding="async" src="assets/img/brand/logo-putra-kiray.png" alt="Logo Putra Kiray Teknik" class="logo-icon-img">
+          <img width="128" height="128" decoding="async" loading="lazy" src="assets/img/brand/logo-putra-kiray.png" alt="Logo Putra Kiray Teknik" class="logo-icon-img">
           <span class="logo-text"><span class="logo-accent">Putra Kiray</span> Teknik</span>
         </a>
         <p>Semua rusak? Kita benerin! Servis komputer, laptop, HP, printer, elektronik rumah tangga, jaringan kantor,
@@ -885,7 +897,7 @@
   </a>
 
   <!-- JavaScript -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=5"></script>
 </body>
 
 </html>
