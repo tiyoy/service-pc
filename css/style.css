@@ -768,13 +768,13 @@ textarea {
 }
 
 .card-1 {
-  bottom: -76px;
+  bottom: -96px;
   left: 0;
   animation-delay: 0s;
 }
 
 .card-2 {
-  top: -76px;
+  top: -96px;
   right: 0;
   animation-delay: 3s;
 }
