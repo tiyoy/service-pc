@@ -7,11 +7,11 @@ Tagline: **"Semua Rusak? Kita Benerin!"** — Cek gratis + jemput unit area Cibi
 ## Fitur
 
 - Hero section dengan promo cek gratis & jemput unit.
-- Enam kategori layanan: komputer & laptop, HP, printer, elektronik rumah tangga, jaringan kantor, dan CCTV.
+- Enam kategori layanan: komputer & laptop, HP, printer, elektronik rumah tangga, jaringan kantor, serta CCTV.
 - Section keunggulan, pilihan layanan, alur servis, serta update terbaru dari Facebook.
 - Desain responsif dengan tema gelap biru safir dan aksen citron.
 - Animasi ringan: canvas gelembung, aurora, hover tilt, dan carousel update dengan autoplay yang berhenti serta menampilkan tombol prev/next saat kursor di atas kartu.
-- Formulir konsultasi yang membuka WhatsApp dengan pesan konsultasi yang sudah terisi.
+- Formulir konsultasi dengan validasi nomor HP opsional yang membuka WhatsApp berisi pesan konsultasi yang sudah terisi.
 - Tombol kontak langsung ke WhatsApp dan lokasi Google Maps resmi.
 
 ## Struktur Folder

@@ -125,6 +125,13 @@ function handleSubmit(e) {
   const perangkat = form.perangkat.value || '';
   const masalah = (form.masalah.value || '').trim();
 
+  // Validasi nomor HP bila diisi (opsional, tapi kalau diisi harus benar)
+  const telpBersih = telp.replace(/[^\d+]/g, '');
+  if (telp && !/^(\+?62|0)8[1-9][0-9]{6,11}$/.test(telpBersih.replace(/^\+62/, '0'))) {
+    alert('Nomor WhatsApp/HP sepertinya belum valid. Contoh format: 08xxxxxxxxxx atau +62 8xx-xxxx-xxxx.');
+    return;
+  }
+
   if (!nama || !perangkat || !masalah) {
     alert('Mohon lengkapi nama, tipe perangkat, dan keluhan pada formulir konsultasi.');
     return;
@@ -140,7 +147,7 @@ function handleSubmit(e) {
 ⚠️ *Keluhan / Gejala Kerusakan:*
 "${masalah}"
 -----------------------------------------
-_Pesan ini dibuat otomatis melalui website Putra Kiray Teknik_`;
+_Pesan ini dibuat otomatis dari formulir di situs Putra Kiray Teknik_`;
 
   // Nomor WhatsApp tujuan
   const waUrl = `https://wa.me/6285692499959?text=${encodeURIComponent(pesan)}`;
@@ -176,7 +183,7 @@ _Pesan ini dibuat otomatis melalui website Putra Kiray Teknik_`;
     </div>
     <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.5;">
       Pesan konsultasi sudah disiapkan di WhatsApp Putra Kiray Teknik.<br>
-      Jika WhatsApp tidak terbuka otomatis, silakan klik tombol di bawah:
+      Jika WhatsApp belum terbuka otomatis, klik tombol di bawah ini:
     </div>
     <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: flex; justify-content: center; width: 100%; text-decoration: none; padding: 10px 16px; font-size: 0.9rem;">
       💬 Buka Chat WhatsApp ↗
