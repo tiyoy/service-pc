@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tiyoy.github.io/service-pc/sitemap.xml

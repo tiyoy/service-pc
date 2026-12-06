@@ -529,11 +529,16 @@ textarea {
 .hamburger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  padding: 4px;
+  padding: 0;
   margin-left: auto;
 }
 
@@ -1094,7 +1099,8 @@ textarea {
   flex-shrink: 0;
 }
 
-.why-text h4 {
+.why-text h3 {
+  font-size: 1em;
   font-weight: 600;
   margin-bottom: 4px;
   color: var(--text-primary);
@@ -1359,7 +1365,7 @@ textarea {
   transform: scale(1.1);
 }
 
-.process-step h4 {
+.process-step h3 {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
@@ -1766,7 +1772,7 @@ textarea {
   flex-shrink: 0;
 }
 
-.contact-item h4 {
+.contact-item h3 {
   font-weight: 600;
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -1887,6 +1893,26 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(202, 209, 131, 0.25);
 }
 
+/* Pesan validasi inline (menggantikan alert) */
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #ff9fb4;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #ff9fb4;
+  box-shadow: 0 0 0 3px rgba(255, 159, 180, 0.18);
+}
+
 input::placeholder,
 textarea::placeholder {
   color: var(--text-muted);
@@ -1937,8 +1963,8 @@ textarea {
   max-width: 280px;
 }
 
-.footer-links h4,
-.footer-contact h4 {
+.footer-links h3,
+.footer-contact h3 {
   font-weight: 600;
   font-size: 0.95rem;
   margin-bottom: 16px;

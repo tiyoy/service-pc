@@ -142,15 +142,30 @@ function handleSubmit(e) {
   const perangkat = form.perangkat.value || '';
   const masalah = (form.masalah.value || '').trim();
 
-  // Validasi nomor HP bila diisi (opsional, tapi kalau diisi harus benar)
+  // Validasi inline: pesan tampil di bawah field, bukan alert()
+  const errors = {};
   const telpBersih = telp.replace(/[^\d+]/g, '');
   if (telp && !/^(\+?62|0)8[1-9][0-9]{6,11}$/.test(telpBersih.replace(/^\+62/, '0'))) {
-    alert('Nomor WhatsApp/HP sepertinya belum valid. Contoh format: 08xxxxxxxxxx atau +62 8xx-xxxx-xxxx.');
-    return;
+    errors.telp = 'Nomor belum valid. Contoh: 08xxxxxxxxxx atau +62 8xx-xxxx-xxxx.';
   }
+  if (!nama) errors.nama = 'Nama wajib diisi.';
+  if (!perangkat) errors.perangkat = 'Pilih tipe perangkat.';
+  if (!masalah) errors.masalah = 'Ceritakan keluhan atau gejala kerusakannya.';
 
-  if (!nama || !perangkat || !masalah) {
-    alert('Mohon lengkapi nama, tipe perangkat, dan keluhan pada formulir konsultasi.');
+  ['nama', 'telp', 'perangkat', 'masalah'].forEach((key) => {
+    const field = form.elements[key];
+    const box = document.getElementById('err-' + key);
+    field.removeAttribute('aria-invalid');
+    if (box) box.textContent = '';
+    if (errors[key]) {
+      field.setAttribute('aria-invalid', 'true');
+      if (box) box.textContent = errors[key];
+    }
+  });
+
+  const firstInvalid = ['nama', 'telp', 'perangkat', 'masalah'].find((key) => errors[key]);
+  if (firstInvalid) {
+    form.elements[firstInvalid].focus();
     return;
   }
 
@@ -214,6 +229,20 @@ _Pesan ini dibuat otomatis dari formulir di situs Putra Kiray Teknik_`;
     btn.disabled = false;
   }, 2500);
 }
+
+// Bersihkan pesan error begitu pengguna memperbaiki field terkait
+['nama', 'telp', 'perangkat', 'masalah'].forEach((key) => {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const field = form.elements[key];
+  const box = document.getElementById('err-' + key);
+  const clear = () => {
+    field.removeAttribute('aria-invalid');
+    if (box) box.textContent = '';
+  };
+  field.addEventListener('input', clear);
+  field.addEventListener('change', clear);
+});
 
 /* ---- Service & Stat Cards Hover Tilt Effect (hover devices only, throttled) ---- */
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
