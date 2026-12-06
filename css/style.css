@@ -725,6 +725,9 @@ textarea {
 /* Hero Visual */
 .hero-visual {
   position: relative;
+  align-self: start;
+  /* Banner + kartu melayang disejajarkan dengan baris "siap benerin semua" */
+  margin-top: 60px;
 }
 
 .hero-img-wrapper {
